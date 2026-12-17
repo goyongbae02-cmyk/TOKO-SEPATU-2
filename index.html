@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEPUP SHOES | Premium Footwear</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #f5f6f2;
+    color: #17221b;
+}
+
+/* NAVBAR */
+header {
+    background: #101a14;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: #d9f36b;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: #d9f36b; }
+
+.login {
+    background: #d9f36b;
+    color: #17221b;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 570px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #101a14 35%, #101a1480),
+    url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600")
+    center/cover;
+    color: white;
+}
+
+.hero-content { max-width: 600px; }
+
+.hero small {
+    color: #d9f36b;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero h1 span { color: #d9f36b; }
+
+.hero p {
+    color: #d0d8d0;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #d9f36b;
+    color: #17221b;
+    padding: 16px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* KEUNGGULAN */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 35px 8%;
+    background: white;
+}
+
+.feature {
+    text-align: center;
+    padding: 15px;
+}
+
+.feature h3 { margin-bottom: 8px; }
+.feature p { font-size: 13px; color: #778078; }
+
+/* PRODUK */
+.products {
+    padding: 80px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading small {
+    color: #839d37;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.heading h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.heading p { color: #788278; }
+
+.search {
+    display: block;
+    max-width: 400px;
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    margin: 25px auto;
+    outline: none;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.categories button {
+    padding: 11px 22px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    background: white;
+    cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+    background: #17221b;
+    color: white;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000d;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #00000018;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.info { padding: 18px; }
+
+.info small {
+    color: #87937f;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.info h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.price {
+    color: #78932e;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    background: #17221b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #78932e;
+}
+
+/* KERANJANG */
+.cart {
+    background: white;
+    padding: 35px;
+    margin: 0 7% 70px;
+    border-radius: 15px;
+}
+
+.cart h2 { margin-bottom: 20px; }
+
+.cart li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.remove {
+    background: #eee;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* TENTANG */
+.about {
+    background: #17221b;
+    color: white;
+    text-align: center;
+    padding: 75px 10%;
+}
+
+.about h2 {
+    font-size: 35px;
+    color: #d9f36b;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #c3ccc3;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* FOOTER */
+footer {
+    background: #101a14;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header { justify-content: center; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    .hero { min-height: 430px; }
+    .features { grid-template-columns: 1fr; }
+    .container { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card img { height: 145px; }
+    .info { padding: 12px; }
+    .info h3 { font-size: 14px; }
+    .price { font-size: 14px; }
+    .products { padding: 55px 5%; }
+    .cart { margin: 0 4% 40px; padding: 20px; }
+    .heading h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STEPUP SHOES.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#produk">Produk</a>
+        <a href="#keranjang">Keranjang</a>
+        <a href="#tentang">Tentang</a>
+    </nav>
+
+    <button class="login" onclick="loginGoogle()">
+        Login Gmail
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>PREMIUM FOOTWEAR COLLECTION</small>
+
+        <h1>FIND YOUR<br>
+        <span>PERFECT STEP.</span></h1>
+
+        <p>
+            Tingkatkan gaya dan kenyamananmu dengan
+            koleksi sepatu terbaik dari STEPUP SHOES.
+            Tampil percaya diri di setiap langkah.
+        </p>
+
+        <a href="#produk" class="btn">
+            BELANJA SEKARANG →
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>✦ Koleksi Premium</h3>
+        <p>Berbagai pilihan model sepatu.</p>
+    </div>
+
+    <div class="feature">
+        <h3>♧ Nyaman Digunakan</h3>
+        <p>Pilihan untuk berbagai aktivitas.</p>
+    </div>
+
+    <div class="feature">
+        <h3>↗ Belanja Mudah</h3>
+        <p>Pilih sepatu favoritmu dengan praktis.</p>
+    </div>
+</section>
+
+<section class="products" id="produk">
+
+    <div class="heading">
+        <small>OUR COLLECTION</small>
+        <h2>Explore Our Shoes</h2>
+        <p>Temukan gaya terbaikmu bersama STEPUP.</p>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Cari nama sepatu..."
+        oninput="tampilkanProduk()"
+    >
+
+    <div class="categories">
+        <button class="active" onclick="filter('Semua',this)">Semua</button>
+        <button onclick="filter('Sneakers',this)">Sneakers</button>
+        <button onclick="filter('Running',this)">Running</button>
+        <button onclick="filter('Casual',this)">Casual</button>
+    </div>
+
+    <div class="container" id="daftarProduk"></div>
+
+</section>
+
+<section class="cart" id="keranjang">
+    <h2>🛒 Keranjang Belanja</h2>
+
+    <ul id="daftarKeranjang">
+        <li>Keranjang masih kosong.</li>
+    </ul>
+
+    <div class="total">
+        Total: <span id="total">Rp0</span>
+    </div>
+</section>
+
+<section class="about" id="tentang">
+    <h2>STEPUP SHOES.</h2>
+
+    <p>
+        STEPUP SHOES merupakan toko sepatu online
+        yang menyediakan berbagai pilihan sepatu
+        dengan desain modern dan menarik.
+        Temukan sepatu favoritmu dan tunjukkan
+        gaya terbaikmu bersama kami.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 STEPUP SHOES. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const produk = [
+{
+    id:1,
+    nama:"Nike Air Red",
+    kategori:"Sneakers",
+    harga:750000,
+    gambar:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+},
+{
+    id:2,
+    nama:"Adidas Street",
+    kategori:"Casual",
+    harga:650000,
+    gambar:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"
+},
+{
+    id:3,
+    nama:"Running Sport",
+    kategori:"Running",
+    harga:550000,
+    gambar:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600"
+},
+{
+    id:4,
+    nama:"Classic White",
+    kategori:"Casual",
+    harga:450000,
+    gambar:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600"
+},
+{
+    id:5,
+    nama:"Street Sneaker",
+    kategori:"Sneakers",
+    harga:620000,
+    gambar:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600"
+},
+{
+    id:6,
+    nama:"Sport Flex",
+    kategori:"Running",
+    harga:790000,
+    gambar:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"
+},
+{
+    id:7,
+    nama:"Daily Canvas",
+    kategori:"Casual",
+    harga:390000,
+    gambar:"https://images.unsplash.com/photo-1520256862855-398228c41684?w=600"
+},
+{
+    id:8,
+    nama:"Retro Runner",
+    kategori:"Sneakers",
+    harga:710000,
+    gambar:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=600"
+}
+];
+
+let keranjang = [];
+let kategoriAktif = "Semua";
+
+function rupiah(angka) {
+    return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function tampilkanProduk() {
+    let cari = document.getElementById("search").value.toLowerCase();
+
+    let hasil = produk.filter(p => {
+        return (kategoriAktif === "Semua" ||
+        p.kategori === kategoriAktif) &&
+        p.nama.toLowerCase().includes(cari);
+    });
+
+    document.getElementById("daftarProduk").innerHTML =
+    hasil.length ? hasil.map(p => `
+        <div class="card">
+            <img src="${p.gambar}" alt="${p.nama}"
+            onerror="this.src='https://placehold.co/600x400?text=STEPUP+SHOES'">
+
+            <div class="info">
+                <small>${p.kategori}</small>
+                <h3>${p.nama}</h3>
+                <div class="price">${rupiah(p.harga)}</div>
+
+                <button onclick="tambah(${p.id})">
+                    + Tambah Keranjang
+                </button>
+            </div>
+        </div>
+    `).join("") : "<p>Produk tidak ditemukan.</p>";
+}
+
+function filter(kategori,tombol) {
+    kategoriAktif = kategori;
+
+    document.querySelectorAll(".categories button")
+    .forEach(b => b.classList.remove("active"));
+
+    tombol.classList.add("active");
+
+    tampilkanProduk();
+}
+
+function tambah(id) {
+    let p = produk.find(x => x.id === id);
+
+    keranjang.push(p);
+
+    tampilkanKeranjang();
+
+    alert(p.nama + " berhasil ditambahkan!");
+}
+
+function hapus(index) {
+    keranjang.splice(index,1);
+    tampilkanKeranjang();
+}
+
+function tampilkanKeranjang() {
+    let daftar = document.getElementById("daftarKeranjang");
+
+    if (keranjang.length === 0) {
+        daftar.innerHTML = "<li>Keranjang masih kosong.</li>";
+    } else {
+        daftar.innerHTML = keranjang.map((p,i) => `
+            <li>
+                ${p.nama} - ${rupiah(p.harga)}
+                <button class="remove" onclick="hapus(${i})">
+                    Hapus
+                </button>
+            </li>
+        `).join("");
+    }
+
+    let total = keranjang.reduce((sum,p) => sum + p.harga,0);
+
+    document.getElementById("total").innerText = rupiah(total);
+}
+
+function loginGoogle() {
+    alert(
+        "Login Google memerlukan konfigurasi Firebase Authentication. Silakan aktifkan Google Sign-In terlebih dahulu."
+    );
+}
+
+tampilkanProduk();
+tampilkanKeranjang();
+
+</script>
+
+</body>
+</html>
